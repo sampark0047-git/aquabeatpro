@@ -11,120 +11,349 @@
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #06111c;
-      --card: #0e2033;
-      --accent: #00e5ff;
-      --accent-hot: #ff3d71;
-      --text: #f0f7ff;
-      --muted: #8aa4bf;
+      --bg: #050e17;
+      --card: #0d2136;
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f5f9ff;
+      --muted: #9eb7d1;
+
+      --cyan: #00e5ff;
+      --green: #00e676;
+      --green-dark: #032614;
+      --blue: #2979ff;
+      --purple: #7c4dff;
+      --amber: #ffab00;
+      --amber-dark: #241800;
+      --red: #ff1744;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      margin: 0; padding: 14px;
+      margin: 0;
+      padding: 12px;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      background: var(--bg); color: var(--text);
-      display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      gap: 10px;
     }
+
     header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    h1 { font-size: 17px; margin: 0; color: var(--accent); letter-spacing: -0.3px; }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0;
+      color: var(--cyan);
+      letter-spacing: -0.4px;
+    }
+
     .status-badge {
-      font-size: 11px; padding: 4px 8px; border-radius: 12px;
-      background: #132c46; color: var(--accent); border: 1px solid rgba(0,229,255,0.3);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #122d49;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      white-space: nowrap;
     }
+
     /* 상단 컨트롤 패널 */
     .top-panel {
-      background: var(--card); border-radius: 16px; padding: 14px;
-      display: grid; grid-template-columns: 1fr 90px; gap: 12px;
-      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 12px;
+      border: 1px solid var(--card-border);
     }
-    .info-area { display: flex; flex-direction: column; justify-content: space-between; }
+
+    .info-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .track-title {
-      font-size: 15px; font-weight: 700; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis; margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
+    .detected-bpm-line {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: inline-block;
+      width: fit-content;
+    }
+
     .bpm-display {
-      display: flex; align-items: baseline; gap: 6px; margin: 4px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 2px 0;
     }
-    .bpm-num { font-size: 42px; font-weight: 800; color: var(--accent); line-height: 1; }
-    .bpm-num.locked { color: var(--accent-hot); }
-    .bpm-unit { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .bpm-num {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1;
+    }
+
+    .bpm-num.locked {
+      color: #ff5252;
+    }
+
+    .bpm-unit {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
     .time-box {
-      background: rgba(0,0,0,0.28); padding: 8px 10px; border-radius: 10px;
-      font-size: 12px; color: var(--muted); display: flex; justify-content: space-between;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .time-box strong { color: var(--text); font-size: 13px; }
+
+    .time-box strong {
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+    }
+
     .btn-132 {
-      margin-top: 8px; padding: 12px; border: none; border-radius: 12px;
-      background: #173452; color: var(--text); font-size: 15px; font-weight: 800;
-      cursor: pointer; border: 2px solid var(--accent); transition: 0.15s;
+      margin-top: 4px;
+      padding: 15px 12px;
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      background: rgba(255, 23, 68, 0.16);
+      color: #ff8a9e;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.15s;
     }
+
     .btn-132.active {
-      background: var(--accent-hot); border-color: var(--accent-hot); color: #fff;
-      box-shadow: 0 0 16px rgba(255,61,113,0.5);
+      background: var(--red);
+      border-color: #ff6b86;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 23, 68, 0.55);
     }
+
     /* 수직 BPM 슬라이더 영역 */
     .fader-area {
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      background: rgba(0,0,0,0.25); border-radius: 12px; padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.32);
+      border-radius: 14px;
+      padding: 10px 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .fader-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .fader-label {
+      font-size: 16px;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
     .slider-wrap {
-      height: 135px; width: 44px; display: flex; align-items: center; justify-content: center;
+      height: 165px;
+      width: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+
     input[type="range"].vertical-bpm {
-      -webkit-appearance: none; width: 130px; height: 10px;
-      background: #1c3b5c; border-radius: 5px; outline: none;
+      -webkit-appearance: none;
+      width: 155px;
+      height: 14px;
+      background: #1b3d61;
+      border-radius: 8px;
+      outline: none;
       transform: rotate(-90deg);
     }
+
     input[type="range"].vertical-bpm::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
-      background: var(--accent); cursor: pointer; box-shadow: 0 0 10px rgba(0,229,255,0.6);
+      -webkit-appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cyan);
+      border: 3px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.75);
     }
-    /* 재생 바 및 컨트롤 버튼 */
+
+    /* 재생 바 및 대형 컬러 버튼 */
     .transport {
-      background: var(--card); border-radius: 14px; padding: 10px 14px;
-      margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.08);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    input[type="range"].seek-bar { width: 100%; accent-color: var(--accent); margin-bottom: 8px; }
-    .controls { display: flex; justify-content: space-around; align-items: center; }
+
+    input[type="range"].seek-bar {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 10px;
+    }
+
     .ctrl-btn {
-      background: #173452; color: var(--text); border: none; border-radius: 10px;
-      padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 10px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.08s ease;
     }
-    .ctrl-btn.play { background: var(--accent); color: #04101a; min-width: 96px; font-size: 15px; }
-    /* 플레이리스트 영역 */
+
+    .ctrl-btn:active {
+      transform: scale(0.97);
+    }
+
+    .ctrl-btn.prev {
+      background: var(--blue);
+    }
+
+    .ctrl-btn.play {
+      background: var(--green);
+      color: var(--green-dark);
+      font-size: 20px;
+    }
+
+    .ctrl-btn.next {
+      background: var(--purple);
+    }
+
+    /* 플레이리스트 헤더 & 추가 버튼 */
     .playlist-header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
     }
-    .playlist-header span { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+    .playlist-count {
+      font-size: 17px;
+      color: var(--text);
+      font-weight: 800;
+    }
+
     .add-btn {
-      background: var(--accent); color: #04101a; border: none; border-radius: 8px;
-      padding: 7px 12px; font-size: 13px; font-weight: 800; cursor: pointer;
+      background: var(--amber);
+      color: var(--amber-dark);
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 171, 0, 0.3);
     }
+
     .playlist {
-      flex: 1; overflow-y: auto; background: var(--card); border-radius: 14px;
-      padding: 8px; border: 1px solid rgba(255,255,255,0.08);
+      flex: 1;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid var(--card-border);
+      min-height: 160px;
     }
+
     .track-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px; border-radius: 10px; margin-bottom: 6px;
-      background: rgba(255,255,255,0.03); cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 12px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      cursor: pointer;
     }
-    .track-item.active { background: rgba(0,229,255,0.16); border: 1px solid var(--accent); }
+
+    .track-item.active {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--cyan);
+    }
+
     .track-name {
-      font-size: 13px; font-weight: 600; max-width: 68%;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 17px;
+      font-weight: 800;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .orig-bpm-input {
-      width: 58px; background: #081523; color: var(--accent);
-      border: 1px solid #234970; border-radius: 6px; padding: 4px;
-      text-align: center; font-size: 12px; font-weight: 700;
+
+    .detected-badge {
+      font-size: 14px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(0, 230, 118, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(0, 230, 118, 0.35);
+      white-space: nowrap;
     }
+
     .empty-msg {
-      text-align: center; color: var(--muted); font-size: 13px; padding: 36px 12px; line-height: 1.6;
+      text-align: center;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+      padding: 36px 12px;
+      line-height: 1.65;
     }
   </style>
 </head>
@@ -138,8 +367,9 @@
   <section class="top-panel">
     <div class="info-area">
       <div class="track-title" id="currentTitle">곡을 추가해 주세요</div>
+      <div class="detected-bpm-line" id="detectedBpmDisplay">원곡 BPM: 대기 중</div>
       <div class="bpm-display">
-        <span class="bpm-num" id="bpmValue">132</span>
+        <span class="bpm-num locked" id="bpmValue">132</span>
         <span class="bpm-unit">BPM</span>
       </div>
       <div class="time-box">
@@ -161,21 +391,21 @@
   <section class="transport">
     <input type="range" class="seek-bar" id="seekBar" value="0" min="0" max="100" step="0.1" />
     <div class="controls">
-      <button class="ctrl-btn" id="prevBtn">◀ 이전</button>
+      <button class="ctrl-btn prev" id="prevBtn">◀ 이전</button>
       <button class="ctrl-btn play" id="playBtn">▶ 재생</button>
-      <button class="ctrl-btn" id="nextBtn">다음 ▶</button>
+      <button class="ctrl-btn next" id="nextBtn">다음 ▶</button>
     </div>
   </section>
 
   <div class="playlist-header">
-    <span>플레이리스트 (<span id="trackCount">0</span>곡)</span>
+    <span class="playlist-count">플레이리스트 (<span id="trackCount">0</span>곡)</span>
     <button class="add-btn" id="addFilesBtn">+ 휴대폰 음악 추가</button>
     <input type="file" id="fileInput" accept="audio/*" multiple hidden />
   </div>
 
   <div class="playlist" id="playlist">
     <div class="empty-msg">
-      우측 상단 <b>[+ 휴대폰 음악 추가]</b>를 눌러<br/>
+      상단 노란색 <b>[+ 휴대폰 음악 추가]</b> 버튼을 눌러<br/>
       기기에 저장된 MP3, M4A 음악을 선택하세요.
     </div>
   </div>
@@ -183,7 +413,6 @@
   <audio id="audio"></audio>
 
   <script>
-    // 서비스 워커(오프라인 캐시) 등록
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
@@ -207,6 +436,7 @@
     const curTimeEl = document.getElementById('curTime');
     const adjDurationEl = document.getElementById('adjDuration');
     const currentTitleEl = document.getElementById('currentTitle');
+    const detectedBpmDisplayEl = document.getElementById('detectedBpmDisplay');
     const fileInput = document.getElementById('fileInput');
     const addFilesBtn = document.getElementById('addFilesBtn');
     const playlistEl = document.getElementById('playlist');
@@ -217,7 +447,6 @@
     let targetBpm = 132;
     let isLocked132 = true;
 
-    // 음정(Pitch) 유지 활성화
     audio.preservesPitch = true;
     audio.mozPreservesPitch = true;
     audio.webkitPreservesPitch = true;
@@ -229,11 +458,98 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
+    // 오디오 파일 버퍼 기반 자동 BPM 추정 (표시 전용)
+    async function detectFileBpm(file) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+
+      let ctx = null;
+      try {
+        const arrayBuffer = await file.arrayBuffer();
+        ctx = new AudioCtx();
+        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+
+        const sampleRate = audioBuffer.sampleRate;
+        const channelData = audioBuffer.getChannelData(0);
+
+        // 분석 구간: 앞부분 45초 구간 샘플링 (성능 확보)
+        const maxSamples = Math.min(channelData.length, sampleRate * 45);
+        const hopSize = 512;
+        const energies = [];
+
+        for (let i = 0; i + hopSize < maxSamples; i += hopSize) {
+          let sum = 0;
+          for (let j = 0; j < hopSize; j++) {
+            const v = channelData[i + j];
+            sum += v * v;
+          }
+          energies.push(Math.sqrt(sum / hopSize));
+        }
+
+        if (energies.length < 20) return null;
+
+        // 온셋(에너지 증가량) 추출
+        const onsets = [0];
+        for (let i = 1; i < energies.length; i++) {
+          const diff = energies[i] - energies[i - 1];
+          onsets.push(diff > 0 ? diff : 0);
+        }
+
+        const framesPerSec = sampleRate / hopSize;
+        const minBpm = 80;
+        const maxBpm = 180;
+        const minLag = Math.floor((60 / maxBpm) * framesPerSec);
+        const maxLag = Math.ceil((60 / minBpm) * framesPerSec);
+
+        let bestBpm = null;
+        let bestScore = -1;
+
+        for (let lag = minLag; lag <= maxLag; lag++) {
+          let score = 0;
+          for (let i = 0; i < onsets.length - lag; i++) {
+            score += onsets[i] * onsets[i + lag];
+          }
+          // 120~145 BPM 근처 아쿠아로빅 대역 미세 가중치
+          const bpmCandidate = (60 * framesPerSec) / lag;
+          const weight = (bpmCandidate >= 115 && bpmCandidate <= 150) ? 1.05 : 1.0;
+          const weightedScore = score * weight;
+
+          if (weightedScore > bestScore) {
+            bestScore = weightedScore;
+            bestBpm = Math.round(bpmCandidate);
+          }
+        }
+
+        return (bestBpm && bestBpm >= minBpm && bestBpm <= maxBpm) ? bestBpm : null;
+      } catch (err) {
+        return null;
+      } finally {
+        if (ctx && typeof ctx.close === 'function') {
+          ctx.close().catch(() => {});
+        }
+      }
+    }
+
     function applyPlaybackRate() {
-      const origBpm = (currentIndex >= 0 && tracks[currentIndex]) ? tracks[currentIndex].origBpm : 132;
-      const rate = targetBpm / origBpm;
+      const track = (currentIndex >= 0 && tracks[currentIndex]) ? tracks[currentIndex] : null;
+      const baseBpm = (track && track.detectedBpm) ? track.detectedBpm : 132;
+      const rate = targetBpm / baseBpm;
       audio.playbackRate = Math.max(0.5, Math.min(2.0, rate));
       updateTimeDisplay();
+    }
+
+    function updateDetectedBpmLabel(track) {
+      if (!track) {
+        detectedBpmDisplayEl.textContent = '원곡 BPM: 대기 중';
+        return;
+      }
+      if (track.analyzing) {
+        detectedBpmDisplayEl.textContent = '원곡 BPM: 분석 중...';
+      } else if (track.detectedBpm) {
+        detectedBpmDisplayEl.textContent = `원곡 BPM: 약 ${track.detectedBpm} BPM`;
+      } else {
+        detectedBpmDisplayEl.textContent = '원곡 BPM: 감지 불가';
+      }
     }
 
     function updateTimeDisplay() {
@@ -291,15 +607,17 @@
 
     addFilesBtn.addEventListener('click', () => fileInput.click());
 
-    fileInput.addEventListener('change', (e) => {
+    fileInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files);
       if (!files.length) return;
 
+      const startIdx = tracks.length;
       files.forEach((file) => {
         tracks.push({
           name: file.name.replace(/\.[^/.]+$/, ''),
           url: URL.createObjectURL(file),
-          origBpm: 132
+          detectedBpm: null,
+          analyzing: true
         });
       });
 
@@ -307,8 +625,27 @@
       if (currentIndex === -1) {
         loadTrack(0, false);
       }
+
+      for (let i = 0; i < files.length; i++) {
+        const idx = startIdx + i;
+        const detected = await detectFileBpm(files[i]);
+        tracks[idx].detectedBpm = detected;
+        tracks[idx].analyzing = false;
+        renderPlaylist();
+        if (idx === currentIndex) {
+          updateDetectedBpmLabel(tracks[idx]);
+          applyPlaybackRate();
+        }
+      }
+
       fileInput.value = '';
     });
+
+    function getBadgeText(track) {
+      if (track.analyzing) return 'BPM 분석 중';
+      if (track.detectedBpm) return `원곡 ${track.detectedBpm} BPM`;
+      return 'BPM 미감지';
+    }
 
     function renderPlaylist() {
       trackCountEl.textContent = tracks.length;
@@ -320,16 +657,9 @@
         div.className = 'track-item' + (idx === currentIndex ? ' active' : '');
         div.innerHTML = `
           <span class="track-name">${idx + 1}. ${t.name}</span>
-          <label style="font-size:11px; color:#8aa4bf;" onclick="event.stopPropagation()">
-            원곡BPM <input type="number" class="orig-bpm-input" value="${t.origBpm}" min="60" max="200" />
-          </label>
+          <span class="detected-badge">${getBadgeText(t)}</span>
         `;
         div.addEventListener('click', () => loadTrack(idx, true));
-        const input = div.querySelector('input');
-        input.addEventListener('change', (e) => {
-          t.origBpm = Number(e.target.value) || 132;
-          if (idx === currentIndex) applyPlaybackRate();
-        });
         playlistEl.appendChild(div);
       });
     }
@@ -340,11 +670,12 @@
       const track = tracks[idx];
       audio.src = track.url;
       currentTitleEl.textContent = track.name;
+      updateDetectedBpmLabel(track);
       applyPlaybackRate();
       renderPlaylist();
       if (autoPlay) {
         audio.play();
-        playBtn.textContent = '❚❚ 일시정지';
+        playBtn.textContent = '❚❚ 정지';
       }
     }
 
@@ -352,7 +683,7 @@
       if (!tracks.length) return;
       if (audio.paused) {
         audio.play();
-        playBtn.textContent = '❚❚ 일시정지';
+        playBtn.textContent = '❚❚ 정지';
       } else {
         audio.pause();
         playBtn.textContent = '▶ 재생';
