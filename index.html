@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#06111c" />
+  <meta name="theme-color" content="#050e17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="아쿠아BPM" />
+  <meta name="apple-mobile-web-app-title" content="AQUABEAT PRO" />
   <title>AQUABEAT PRO</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
@@ -52,11 +52,11 @@
     }
 
     h1 {
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 900;
       margin: 0;
       color: var(--cyan);
-      letter-spacing: -0.4px;
+      letter-spacing: -0.3px;
     }
 
     .status-badge {
@@ -458,7 +458,6 @@
       return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // 오디오 파일 버퍼 기반 자동 BPM 추정 (표시 전용)
     async function detectFileBpm(file) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
@@ -472,7 +471,6 @@
         const sampleRate = audioBuffer.sampleRate;
         const channelData = audioBuffer.getChannelData(0);
 
-        // 분석 구간: 앞부분 45초 구간 샘플링 (성능 확보)
         const maxSamples = Math.min(channelData.length, sampleRate * 45);
         const hopSize = 512;
         const energies = [];
@@ -488,7 +486,6 @@
 
         if (energies.length < 20) return null;
 
-        // 온셋(에너지 증가량) 추출
         const onsets = [0];
         for (let i = 1; i < energies.length; i++) {
           const diff = energies[i] - energies[i - 1];
@@ -509,7 +506,6 @@
           for (let i = 0; i < onsets.length - lag; i++) {
             score += onsets[i] * onsets[i + lag];
           }
-          // 120~145 BPM 근처 아쿠아로빅 대역 미세 가중치
           const bpmCandidate = (60 * framesPerSec) / lag;
           const weight = (bpmCandidate >= 115 && bpmCandidate <= 150) ? 1.05 : 1.0;
           const weightedScore = score * weight;
